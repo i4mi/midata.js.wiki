@@ -97,7 +97,7 @@ import {NetworkService} from './service';
      Call the login method of your network provider.
      This will either return a fulfilled or rejected promise.
      In case of a fulfilled promise the then-block will be executed. Otherwise the catch clause will be
-     processed.
+     processed. In your application the onLogin() method is typically invoked upon user action (e.g. button click)
      */
 
      onLogin(){
