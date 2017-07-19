@@ -19,7 +19,6 @@ let midata: Midata;
 **Note:** For detailed information about IONIC 2 services see [here](https://www.joshmorony.com/an-in-depth-explanation-of-providers-in-ionic-2/ "Providers in IONIC 2")
 
 
-***
 **2.** Initialize the midata object within your service's constructor:
 
 ```typescript
