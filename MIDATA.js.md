@@ -1,4 +1,4 @@
-# Installation
+## Installation
 
 **1.** Register your application in the midata developer backend (see https://test.midata.coop/#/developer/guide).
 
