@@ -116,3 +116,6 @@ import {NetworkService} from './service';
 ```
 
 **Note:** For more information regarding JavaScript promises see [here](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Promise "JavaScript promises")
+
+
+## Interact with MIDATA's FHIR API
