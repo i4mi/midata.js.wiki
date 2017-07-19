@@ -9,7 +9,9 @@ A collection of utility classes and functions to interact with the MIDATA.coop p
 
 **2.** Create your IONIC project using the command `ionic start %YOUR_PROJECTNAME% blank`
 
-where `%YOUR_PROJECTNAME%` is the name of your IONIC 2 project. For IONIC 2 projects append `--v2` at the end of the command.
+where `%YOUR_PROJECTNAME%` is the name of your IONIC project. 
+
+**Note:** For IONIC 2 projects append `--v2` at the end of the command.
 
 **3.** Install the library
 
