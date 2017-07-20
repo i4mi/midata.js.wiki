@@ -120,4 +120,175 @@ import {NetworkService} from './service';
 
 ## Interacting with MIDATA's FHIR API
 
-// TODO ;-)
+The MIDATA platform currently implements a limited version of the FHIR API and supports SMART on FHIR authentication.
+
+Some links that may help you during development:
+
+- [RESTful API description from hl7](https://www.hl7.org/fhir/http.html)
+
+- [FHIR resources list from hl7](https://www.hl7.org/fhir/resourcelist.html)
+
+
+MIDATA.js provides methods in order to simplify the process of querying the MIDATA API:
+
+### Search
+
+**1.** Inside your network provider (e.g. NetworkService) add another wrapper method:
+
+```typescript
+@Injectable()
+export class NetworkService {
+ 
+    constructor(...) {
+   
+    ... 
+  
+    }
+
+...
+
+   /*
+   Search on MIDATA
+   The return statement simply passes the Promise returned from the Midata library back to the caller.
+   You need to pass two arguments to the search function:
+
+   @param resourceType e.g. Observation
+   @param params e.g. {status 'preliminary'}
+
+   */
+ 
+   search(resourceType: string, params: any){
+
+    // Pass both params into the subsequent function
+
+    return midata.search(resourceType, params);
+
+   }
+```
+
+**2.** Inside your target page you can then query the API using the search method of your network provider:
+
+```typescript
+import {Page} from 'ionic/ionic';
+import {NetworkService} from './service';
+   
+   @Component({
+   selector: 'page-target',
+   templateUrl: 'target.html'
+   })
+   
+   export class TargetPage {
+
+     // Inject your network provider (this is a commonly used design pattern)
+
+     constructor(private data: NetworkService) {
+     
+       ...
+       
+     }
+     
+   ...
+    
+     /*
+     Call the search method of your network provider.
+     This will either return a fulfilled or rejected promise.
+     In case of a fulfilled promise the then-block will be executed. Otherwise the catch clause will be
+     processed.
+     */
+
+     getObservations(){
+       this.data.search('Observation').then(response => {
+         console.log(response);
+   
+         // Implement your logic (e.g. push array, etc.)
+                
+       }).catch((error) => {
+         console.log(error);
+
+         // Implement your error handling logic
+
+       });
+   }
+```
+
+### Save
+
+**1.** Inside your network provider (e.g. NetworkService) add another wrapper method:
+
+```typescript
+@Injectable()
+export class NetworkService {
+ 
+    constructor(...) {
+   
+    ... 
+  
+    }
+
+...
+
+   /*
+   Save onto MIDATA
+   The return statement simply passes the Promise returned from the Midata library back to the caller.
+   You need to pass one argument to the search function:
+
+   @param resource e.g. Observation
+
+   */
+ 
+   save(resource: Resource){
+
+    // Pass the argument into the subsequent function
+
+    return midata.search(resource);
+
+   }
+```
+
+**2.** You can then again make use of the wrapper method inside your target page:
+
+```typescript
+import {Page} from 'ionic/ionic';
+import {NetworkService} from './service';
+   
+   @Component({
+   selector: 'page-target',
+   templateUrl: 'target.html'
+   })
+   
+   export class TargetPage {
+
+     // Inject your network provider (this is a commonly used design pattern)
+
+     constructor(private data: NetworkService) {
+     
+       ...
+       
+     }
+     
+   ...
+    
+     /*
+     Call the save method of your network provider.
+     This will either return a fulfilled or rejected promise.
+     In case of a fulfilled promise the then-block will be executed. Otherwise the catch clause will be
+     processed.
+     */
+
+     saveHeartRate(){
+     
+     let hR = new HeartRate('60', new Date());
+     
+       this.data.save(hR).then(response => {
+         console.log(response);
+   
+         // Implement your logic (e.g. display success message, push another site, etc.)
+                
+       }).catch((error) => {
+         console.log(error);
+
+         // Implement your error handling logic
+
+       });
+   }
+```
