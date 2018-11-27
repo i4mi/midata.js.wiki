@@ -17,3 +17,4 @@ where `%YOUR_PROJECTNAME%` is the name of your IONIC project.
 ### bower
 `$ bower install midata.js --save`
 
+**[NEXT](https://github.com/i4mi/midata.js/wiki/1.-Initialize-(IONIC-2-&-3))**
