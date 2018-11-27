@@ -1,0 +1,1 @@
+**[NEXT](https://github.com/i4mi/midata.js/wiki/1.-Initialize-(IONIC-2-&-3))**
