@@ -26,8 +26,8 @@ You can now either try to prevent the installing of these `node_modules` by **go
 
 **BUT WAIT**, there is a simple but not so beautiful workaround:
 1. create a file named `before-build.js` (or how you like it `[FILENAME].js`) in your main directory (or inside any folder you want `[DIR]`).
-2. Install the plugin `rimraf` by entering `npm i rimraf` in you console (of the project) and press enter.
-3. Add following few lines of codes to it. _When the file is not created inside the main directory, you have to navigate out of the subfolder(s) (sync function call)_.
+2. Install the plugin `rimraf` by entering `npm i rimraf` in the console (of the project) and press enter.
+3. Add following few lines of codes to it. _When the file is not created inside the main directory, you have to navigate out of the subfolder(s) (string in sync function call)_.
 ```javascript
 module.exports = function() {
     var rimraf = require("rimraf");
